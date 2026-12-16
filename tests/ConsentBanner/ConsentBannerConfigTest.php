@@ -142,4 +142,36 @@ class ConsentBannerConfigTest extends TestCase
 
 		$this->assertFalse($config->loadsStylesheet());
 	}
+
+	/**
+	 * @since 26.51.00
+	 */
+	public function testLoadsTheContainerWithoutWaitingByDefault(): void
+	{
+		$config = new ConsentBannerConfig(new Registry(['native_consent_banner' => '1']));
+
+		$this->assertFalse($config->waitsForConsent());
+	}
+
+	/**
+	 * @since 26.51.00
+	 */
+	public function testWaitsForConsentWhenParamIsSetToOne(): void
+	{
+		$config = new ConsentBannerConfig(new Registry(['native_consent_banner' => '1', 'load_after_consent' => '1']));
+
+		$this->assertTrue($config->waitsForConsent());
+	}
+
+	/**
+	 * A banner inside the GTM container would never show if the container waited for it.
+	 *
+	 * @since 26.51.00
+	 */
+	public function testNeverWaitsWhenTheNativeBannerIsOff(): void
+	{
+		$config = new ConsentBannerConfig(new Registry(['load_after_consent' => '1']));
+
+		$this->assertFalse($config->waitsForConsent());
+	}
 }
