@@ -7,7 +7,7 @@
     <license>GPLv3 http://www.gnu.org/licenses/gpl.html</license>
     <authorEmail>info@hkweb.nl</authorEmail>
     <authorUrl>https://hkweb.nl</authorUrl>
-    <version>26.47.00</version>
+    <version>26.51.00</version>
     <description>PLG_SYSTEM_GOOGLETAGMANAGER_XML_DESCRIPTION</description>
 
     <php_minimum>8.3.0</php_minimum>
@@ -213,6 +213,18 @@
                     description="PLG_SYSTEM_GOOGLETAGMANAGER_FIELD_NATIVE_BANNER_NOTE_DESC"
                     showon="native_consent_banner:1"
                 />
+                <field
+                    name="load_after_consent"
+                    type="radio"
+                    label="PLG_SYSTEM_GOOGLETAGMANAGER_FIELD_LOAD_AFTER_CONSENT_LABEL"
+                    default="0"
+                    layout="joomla.form.field.radio.switcher"
+                    description="PLG_SYSTEM_GOOGLETAGMANAGER_FIELD_LOAD_AFTER_CONSENT_DESC"
+                    showon="native_consent_banner:1"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
                 <field
                     name="consent_category_marketing"
                     type="radio"

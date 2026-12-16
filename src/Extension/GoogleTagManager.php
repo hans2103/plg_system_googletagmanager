@@ -16,6 +16,7 @@ namespace HKweb\Plugin\System\GoogleTagManager\Extension;
 defined('_JEXEC') or die;
 
 use HKweb\Plugin\System\GoogleTagManager\ConsentBanner\ConsentBannerConfig;
+use HKweb\Plugin\System\GoogleTagManager\ConsentBanner\ConsentGate;
 use HKweb\Plugin\System\GoogleTagManager\ConsentBanner\ConsentScript;
 use HKweb\Plugin\System\GoogleTagManager\Html\HeadScript;
 use HKweb\Plugin\System\GoogleTagManager\TagGateway\GatewayPath;
@@ -781,7 +782,7 @@ final class GoogleTagManager extends CMSPlugin implements SubscriberInterface
 
 		if ($pastedScript !== null)
 		{
-			$document->getWebAssetManager()->addInlineScript($pastedScript);
+			$this->addLoaderScript($document, $pastedScript);
 
 			return;
 		}
@@ -793,7 +794,7 @@ final class GoogleTagManager extends CMSPlugin implements SubscriberInterface
 
 		if ($stapeScript !== null)
 		{
-			$document->getWebAssetManager()->addInlineScript($stapeScript);
+			$this->addLoaderScript($document, $stapeScript);
 
 			return;
 		}
@@ -844,7 +845,27 @@ JS;
 JS;
 		}
 
-		$document->getWebAssetManager()->addInlineScript($headScript);
+		$this->addLoaderScript($document, $headScript);
+	}
+
+	/**
+	 * Add the GTM loader to <head>, held back until consent when configured
+	 *
+	 * @param   HtmlDocument  $document      The document
+	 * @param   string        $loaderScript  The JavaScript that loads the container
+	 *
+	 * @return  void
+	 *
+	 * @since   26.51.00
+	 */
+	private function addLoaderScript(HtmlDocument $document, string $loaderScript): void
+	{
+		if ($this->getConsentBannerConfig()->waitsForConsent())
+		{
+			$loaderScript = ConsentGate::wrap($loaderScript);
+		}
+
+		$document->getWebAssetManager()->addInlineScript($loaderScript);
 	}
 
 	/**

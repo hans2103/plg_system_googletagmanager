@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to the versioning scheme `YY.WW.NN` (Year.Week.Increment).
 
+## [26.51.00] - 2026-12-16
+
+### Added
+- Option **Load GTM only after consent?** (`load_after_consent`, default off, native banner only): the container loads once the visitor accepts Analytics or Marketing, or right away with a stored grant. Before, the container was downloaded for every visitor, also after a refusal. New `ConsentBanner\ConsentGate::wrap()` and `ConsentBannerConfig::waitsForConsent()`. No effect while the Google tag gateway injects the loader itself
+
 ## [26.47.00] - 2026-11-18
 
 ### Fixed
