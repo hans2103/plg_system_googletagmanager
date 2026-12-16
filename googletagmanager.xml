@@ -214,6 +214,18 @@
                     showon="native_consent_banner:1"
                 />
                 <field
+                    name="load_after_consent"
+                    type="radio"
+                    label="PLG_SYSTEM_GOOGLETAGMANAGER_FIELD_LOAD_AFTER_CONSENT_LABEL"
+                    default="0"
+                    layout="joomla.form.field.radio.switcher"
+                    description="PLG_SYSTEM_GOOGLETAGMANAGER_FIELD_LOAD_AFTER_CONSENT_DESC"
+                    showon="native_consent_banner:1"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field
                     name="consent_category_marketing"
                     type="radio"
                     label="PLG_SYSTEM_GOOGLETAGMANAGER_FIELD_CONSENT_CATEGORY_MARKETING_LABEL"

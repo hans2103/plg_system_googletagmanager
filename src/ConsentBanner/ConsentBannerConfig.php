@@ -72,6 +72,21 @@ final class ConsentBannerConfig
 	}
 
 	/**
+	 * Whether the GTM container waits until the visitor grants consent.
+	 *
+	 * Only with the native banner: a banner inside the container would never
+	 * show when the container waits for it.
+	 *
+	 * @return boolean
+	 *
+	 * @since 26.51.00
+	 */
+	public function waitsForConsent(): bool
+	{
+		return $this->isEnabled() && (bool) $this->params->get('load_after_consent', 0);
+	}
+
+	/**
 	 * Whether visitors can grant ad consent on this site.
 	 *
 	 * False only when the native banner is used without its Marketing category;
