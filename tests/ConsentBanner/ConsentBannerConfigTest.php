@@ -174,4 +174,34 @@ class ConsentBannerConfigTest extends TestCase
 
 		$this->assertFalse($config->waitsForConsent());
 	}
+
+	/**
+	 * @since 26.52.00
+	 */
+	public function testHasNoPrivacyMenuItemByDefault(): void
+	{
+		$config = new ConsentBannerConfig(new Registry());
+
+		$this->assertSame(0, $config->getPrivacyMenuItemId());
+	}
+
+	/**
+	 * @since 26.52.00
+	 */
+	public function testReadsPrivacyMenuItemAsInteger(): void
+	{
+		$config = new ConsentBannerConfig(new Registry(['consent_privacy_menuitem' => '134']));
+
+		$this->assertSame(134, $config->getPrivacyMenuItemId());
+	}
+
+	/**
+	 * @since 26.52.00
+	 */
+	public function testIgnoresNegativePrivacyMenuItem(): void
+	{
+		$config = new ConsentBannerConfig(new Registry(['consent_privacy_menuitem' => '-3']));
+
+		$this->assertSame(0, $config->getPrivacyMenuItemId());
+	}
 }

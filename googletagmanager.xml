@@ -258,6 +258,17 @@
                     description="PLG_SYSTEM_GOOGLETAGMANAGER_FIELD_CONSENT_EXPIRATION_DAYS_DESC"
                     showon="native_consent_banner:1"
                 />
+                <field
+                    name="consent_privacy_menuitem"
+                    type="menuitem"
+                    label="PLG_SYSTEM_GOOGLETAGMANAGER_FIELD_CONSENT_PRIVACY_MENUITEM_LABEL"
+                    description="PLG_SYSTEM_GOOGLETAGMANAGER_FIELD_CONSENT_PRIVACY_MENUITEM_DESC"
+                    default=""
+                    filter="integer"
+                    showon="native_consent_banner:1"
+                >
+                    <option value="">JNONE</option>
+                </field>
             </fieldset>
             <fieldset name="advanced" label="PLG_SYSTEM_GOOGLETAGMANAGER_FIELDSET_ADVANCED">
                 <field

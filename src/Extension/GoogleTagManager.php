@@ -22,9 +22,12 @@ use HKweb\Plugin\System\GoogleTagManager\Html\HeadScript;
 use HKweb\Plugin\System\GoogleTagManager\TagGateway\GatewayPath;
 use Joomla\CMS\Document\HtmlDocument;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Associations;
+use Joomla\CMS\Language\Multilanguage;
 use Joomla\CMS\Layout\FileLayout;
 use Joomla\Http\HttpFactory;
 use Joomla\CMS\Plugin\CMSPlugin;
+use Joomla\CMS\Router\Route;
 use Joomla\Event\SubscriberInterface;
 use Random\Engine\Mt19937;
 use Random\Randomizer;
@@ -903,7 +906,53 @@ JS;
 		return $renderer->render([
 			'showMarketing'          => $config->showMarketingCategory(),
 			'expirationMilliseconds' => $config->getExpirationMilliseconds(),
+			'privacyUrl'             => $this->getPrivacyUrl($config),
 		]);
+	}
+
+	/**
+	 * The URL of the privacy statement the banner links to, or '' for no link.
+	 *
+	 * On a multilingual site the configured menu item is swapped for its association in the
+	 * visitor's language, so a Dutch page links to the Dutch statement. The item must be
+	 * published and viewable by the visitor; otherwise there is no link.
+	 *
+	 * @param   ConsentBannerConfig  $config  The resolved consent banner configuration
+	 *
+	 * @return  string
+	 *
+	 * @since   26.52.00
+	 */
+	private function getPrivacyUrl(ConsentBannerConfig $config): string
+	{
+		$itemId = $config->getPrivacyMenuItemId();
+
+		if ($itemId === 0)
+		{
+			return '';
+		}
+
+		$application = $this->getApplication();
+
+		if (Multilanguage::isEnabled())
+		{
+			$associations = Associations::getAssociations('com_menus', '#__menu', 'com_menus.item', $itemId, 'id', '', '');
+			$tag          = $application->getLanguage()->getTag();
+
+			if (isset($associations[$tag]))
+			{
+				$itemId = (int) $associations[$tag]->id;
+			}
+		}
+
+		$item = $application->getMenu()->getItem($itemId);
+
+		if ($item === null || !\in_array((int) $item->access, $application->getIdentity()->getAuthorisedViewLevels()))
+		{
+			return '';
+		}
+
+		return Route::_('index.php?Itemid=' . $itemId, false);
 	}
 
 	/**

@@ -26,6 +26,20 @@
 	background: var(--consent-banner-backdrop-background);
 }
 
+.plg-consent-banner__title {
+	margin: 0 0 0.5rem;
+	font-size: 1.25rem;
+}
+
+.plg-consent-banner__text,
+.plg-consent-banner__privacy {
+	margin: 0 0 0.5rem;
+}
+
+.plg-consent-banner__privacy a {
+	color: inherit;
+}
+
 .plg-consent-banner__preferences {
 	display: none;
 }
