@@ -19,10 +19,15 @@ extract($displayData);
 
 /** @var bool $showMarketing */
 /** @var int $expirationMilliseconds */
+/** @var string $privacyUrl  '' when no privacy statement is configured */
+$privacyUrl ??= '';
+$privacyLink = $privacyUrl === '' ? '' : '<p class="plg-consent-banner__privacy"><a href="' . htmlspecialchars($privacyUrl, ENT_QUOTES, 'UTF-8') . '">' . Text::_('PLG_SYSTEM_GOOGLETAGMANAGER_CONSENT_PRIVACY_LINK') . '</a></p>';
 ?>
-<dialog class="plg-consent-banner" data-consent-banner data-consent-expiration-ms="<?php echo (int) $expirationMilliseconds; ?>" aria-label="<?php echo Text::_('PLG_SYSTEM_GOOGLETAGMANAGER_CONSENT_DIALOG_LABEL'); ?>">
+<dialog class="plg-consent-banner" data-consent-banner data-consent-expiration-ms="<?php echo (int) $expirationMilliseconds; ?>" aria-labelledby="plg-consent-banner-title">
+	<h2 class="plg-consent-banner__title" id="plg-consent-banner-title"><?php echo Text::_('PLG_SYSTEM_GOOGLETAGMANAGER_CONSENT_TITLE'); ?></h2>
 	<div class="plg-consent-banner__prompt">
 		<p class="plg-consent-banner__text"><?php echo Text::_('PLG_SYSTEM_GOOGLETAGMANAGER_CONSENT_BANNER_TEXT'); ?></p>
+		<?php echo $privacyLink; ?>
 		<div class="plg-consent-banner__actions">
 			<button type="button" data-consent-action="accept-all"><?php echo Text::_('PLG_SYSTEM_GOOGLETAGMANAGER_CONSENT_ACCEPT_ALL'); ?></button>
 			<button type="button" data-consent-action="reject-all"><?php echo Text::_('PLG_SYSTEM_GOOGLETAGMANAGER_CONSENT_REJECT_ALL'); ?></button>
@@ -30,6 +35,8 @@ extract($displayData);
 		</div>
 	</div>
 	<div class="plg-consent-banner__preferences">
+		<p class="plg-consent-banner__text"><?php echo Text::_('PLG_SYSTEM_GOOGLETAGMANAGER_CONSENT_PREFERENCES_INTRO'); ?></p>
+		<?php echo $privacyLink; ?>
 		<fieldset>
 			<legend><?php echo Text::_('PLG_SYSTEM_GOOGLETAGMANAGER_CONSENT_CATEGORIES_LEGEND'); ?></legend>
 			<div class="plg-consent-banner__category">
