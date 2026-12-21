@@ -19,8 +19,8 @@ extract($displayData);
 
 /** @var bool $showMarketing */
 /** @var int $expirationMilliseconds */
-/** @var string $privacyUrl  '' when no privacy statement is configured */
-$privacyUrl ??= '';
+// '' when no privacy statement is configured; an older caller may not pass it at all.
+$privacyUrl  = (string) ($displayData['privacyUrl'] ?? '');
 $privacyLink = $privacyUrl === '' ? '' : '<p class="plg-consent-banner__privacy"><a href="' . htmlspecialchars($privacyUrl, ENT_QUOTES, 'UTF-8') . '">' . Text::_('PLG_SYSTEM_GOOGLETAGMANAGER_CONSENT_PRIVACY_LINK') . '</a></p>';
 ?>
 <dialog class="plg-consent-banner" data-consent-banner data-consent-expiration-ms="<?php echo (int) $expirationMilliseconds; ?>" aria-labelledby="plg-consent-banner-title">

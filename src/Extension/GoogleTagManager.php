@@ -20,6 +20,7 @@ use HKweb\Plugin\System\GoogleTagManager\ConsentBanner\ConsentGate;
 use HKweb\Plugin\System\GoogleTagManager\ConsentBanner\ConsentScript;
 use HKweb\Plugin\System\GoogleTagManager\Html\HeadScript;
 use HKweb\Plugin\System\GoogleTagManager\TagGateway\GatewayPath;
+use Joomla\CMS\Application\SiteApplication;
 use Joomla\CMS\Document\HtmlDocument;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Associations;
@@ -933,6 +934,12 @@ JS;
 		}
 
 		$application = $this->getApplication();
+
+		// Only the site application has a menu; the banner never renders elsewhere.
+		if (!$application instanceof SiteApplication)
+		{
+			return '';
+		}
 
 		if (Multilanguage::isEnabled())
 		{
