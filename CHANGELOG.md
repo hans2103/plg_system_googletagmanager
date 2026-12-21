@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to the versioning scheme `YY.WW.NN` (Year.Week.Increment).
 
+## [26.52.01] - 2026-12-21
+
+### Fixed
+- PHPStan errors from 26.52.00: `getPrivacyUrl()` now checks for `SiteApplication` before calling `getMenu()` (not on `CMSApplicationInterface`), and the banner layout reads `privacyUrl` from `$displayData` instead of `??=` on a variable that its docblock declared as always set. No change in behaviour
+
 ## [26.52.00] - 2026-12-21
 
 ### Added
