@@ -102,6 +102,18 @@ final class ConsentBannerConfig
 	}
 
 	/**
+	 * The menu item the banner links to for the privacy statement; 0 means no link.
+	 *
+	 * @return integer
+	 *
+	 * @since 26.52.00
+	 */
+	public function getPrivacyMenuItemId(): int
+	{
+		return max((int) $this->params->get('consent_privacy_menuitem', 0), 0);
+	}
+
+	/**
 	 * How long a visitor's consent choice stays valid, in milliseconds.
 	 *
 	 * @return integer

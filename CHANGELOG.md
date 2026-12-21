@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to the versioning scheme `YY.WW.NN` (Year.Week.Increment).
 
+## [26.52.00] - 2026-12-21
+
+### Added
+- Native banner: option **Privacy statement menu item** (`consent_privacy_menuitem`). The prompt and the preferences step link to it; on a multilingual site the link follows the menu item's association in the visitor's language. No link when empty, unpublished or not viewable
+- Native banner: a visible title in both steps (`CONSENT_TITLE`); the dialog is now labelled by it (`aria-labelledby`) instead of `aria-label`. `CONSENT_DIALOG_LABEL` is no longer used by the default layout
+- Native banner: a short intro above the categories in the preferences step (`CONSENT_PREFERENCES_INTRO`)
+
+### Changed
+- Native banner texts (en-GB, nl-NL): the prompt says the cookies come from Google through Google Tag Manager, only with permission, and how to change the choice later; the category descriptions say what each one does (Analytics names Google Analytics as an example and that Google processes the data); the reopen button reads "Change cookie preferences"
+
 ## [26.51.00] - 2026-12-16
 
 ### Added
