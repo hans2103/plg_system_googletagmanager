@@ -60,10 +60,6 @@ final class HeadScript
 			$position += $charset[0][1] + strlen($charset[0][0]);
 		}
 
-		$nonceAttribute = $nonce !== null && $nonce !== ''
-			? ' nonce="' . htmlspecialchars($nonce, ENT_QUOTES | ENT_HTML5, 'UTF-8') . '"'
-			: '';
-
-		return substr($buffer, 0, $position) . "\n<script{$nonceAttribute}>{$script}</script>" . substr($buffer, $position);
+		return substr($buffer, 0, $position) . "\n" . InlineScript::tag($script, $nonce) . substr($buffer, $position);
 	}
 }
