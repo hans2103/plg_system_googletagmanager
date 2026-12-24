@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to the versioning scheme `YY.WW.NN` (Year.Week.Increment).
 
-## [Unreleased]
+## [26.52.02] - 2026-12-24
 
 ### Changed
 - Native banner: opens right after its markup instead of after all deferred scripts, so it no longer delays the Largest Contentful Paint on phones. An inline script after the banner (new `ConsentBanner\EarlyOpenScript`, with the CSP nonce when there is one) opens the dialog; `consent-banner.js` still handles every choice. A click made before that file has loaded is applied once it runs. If the file never loads (e.g. an ad blocker), the dialog closes again. Works with a layout override and with a site's own copy of `consent-banner.js`; where the CSP blocks inline scripts the banner opens as before
