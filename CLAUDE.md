@@ -27,7 +27,7 @@ This is a Joomla 6.x system plugin that integrates Google Tag Manager (GTM) with
 - Main plugin class implementing `SubscriberInterface`
 - Subscribes to two events:
   - `onBeforeCompileHead`: Registers the consent banner assets and adds the GTM loader to `<head>`
-  - `onAfterRender`: Puts the Consent Mode defaults (`ConsentBanner\ConsentScript::build()`) first in `<head>` and renders the native consent banner before `</body>`
+  - `onAfterRender`: Puts the Consent Mode defaults (`ConsentBanner\ConsentScript::build()`) first in `<head>` and renders the native consent banner before `</body>`, followed by an inline script that opens it (`ConsentBanner\EarlyOpenScript`)
 - There is deliberately no noscript `<iframe>`: it would load `ns.html` from Google for visitors without JavaScript, who can't give consent
 - Frontend-only execution (checks `$this->getApplication()->isClient('site')`)
 - HTML document type validation before script injection

@@ -175,6 +175,8 @@ By default the plugin assumes a consent banner is provided elsewhere (e.g. a Cus
 
 When a visitor refuses a category, the banner also removes the cookies Google already set for it (`_ga*` / `_gid` for analytics, `_gcl_*` for marketing), on the current host and every parent domain.
 
+The banner opens while the page is still loading, through a small inline script after its markup (with the CSP nonce when Joomla's HTTP Headers plugin sets one). Where the CSP blocks inline scripts, `media/js/consent-banner.js` opens it a little later.
+
 **Avoid showing two banners at once** — if you enable this, disable or remove any existing consent banner tag inside your GTM container first.
 
 The default banner is intentionally plain (functional/analytics/marketing categories, accept/reject/customize). To match your site's design, override `layouts/consent-banner.php` from a site template at:

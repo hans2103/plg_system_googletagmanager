@@ -33,6 +33,12 @@
 	 * the first enabled [data-consent-category] (else the save button). Reopening
 	 * via [data-consent-icon] starts there too.
 	 *
+	 * Opening: the plugin places an inline script after the banner that opens the
+	 * dialog before this file has loaded. It answers the first showModal() call below:
+	 * that call then ends the early phase and repeats a click made so far, instead of
+	 * opening the dialog again. Without the inline script (blocked by a CSP) the call
+	 * opens the dialog as usual. See src/ConsentBanner/EarlyOpenScript.php.
+	 *
 	 * After every choice the script calls gtag('consent', 'update', …) and pushes
 	 * {event: 'gtm_consent_update'} to the dataLayer. Reopening via [data-consent-icon]
 	 * ticks the category checkboxes to match the stored choice.
@@ -95,6 +101,8 @@
 		}
 	}
 
+	// The inline script in src/ConsentBanner/EarlyOpenScript.php makes the same check;
+	// change both together (EarlyOpenScriptTest compares them).
 	function readStoredConsent() {
 		var raw = null;
 
@@ -113,6 +121,11 @@
 		try {
 			stored = JSON.parse(raw);
 		} catch (e) {
+			return null;
+		}
+
+		// Valid JSON, but not a choice (e.g. null).
+		if (!stored || typeof stored !== 'object') {
 			return null;
 		}
 
@@ -289,6 +302,7 @@
 			});
 		}
 
+		// Last, so the handlers above are in place for a click the inline script kept.
 		if (!hasConsent) {
 			setOpen(true);
 		}
