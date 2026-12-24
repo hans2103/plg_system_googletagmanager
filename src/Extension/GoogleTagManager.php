@@ -18,7 +18,9 @@ defined('_JEXEC') or die;
 use HKweb\Plugin\System\GoogleTagManager\ConsentBanner\ConsentBannerConfig;
 use HKweb\Plugin\System\GoogleTagManager\ConsentBanner\ConsentGate;
 use HKweb\Plugin\System\GoogleTagManager\ConsentBanner\ConsentScript;
+use HKweb\Plugin\System\GoogleTagManager\ConsentBanner\EarlyOpenScript;
 use HKweb\Plugin\System\GoogleTagManager\Html\HeadScript;
+use HKweb\Plugin\System\GoogleTagManager\Html\InlineScript;
 use HKweb\Plugin\System\GoogleTagManager\TagGateway\GatewayPath;
 use Joomla\CMS\Application\SiteApplication;
 use Joomla\CMS\Document\HtmlDocument;
@@ -1010,14 +1012,24 @@ JS;
 			$headScript .= "\n\ndataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});";
 		}
 
-		$buffer = HeadScript::prepend($buffer, $headScript, (string) $application->get('csp_nonce', ''));
+		$nonce  = (string) $application->get('csp_nonce', '');
+		$buffer = HeadScript::prepend($buffer, $headScript, $nonce);
 
 		$consentBannerConfig = $this->getConsentBannerConfig();
 
 		if ($consentBannerConfig->isEnabled())
 		{
-			$bannerHtml = $this->renderConsentBanner($consentBannerConfig);
-			$buffer     = (string) preg_replace('/<\/body>/i', $bannerHtml . '$0', $buffer, 1);
+			// Outside the layout, so a site override of the layout opens early too.
+			$bannerHtml = $this->renderConsentBanner($consentBannerConfig)
+				. InlineScript::tag(EarlyOpenScript::build(), $nonce);
+
+			// A callback, because $ and \ have a meaning in a replacement string.
+			$buffer = (string) preg_replace_callback(
+				'/<\/body>/i',
+				static fn (array $match): string => $bannerHtml . $match[0],
+				$buffer,
+				1
+			);
 		}
 
 		$application->setBody($buffer);
